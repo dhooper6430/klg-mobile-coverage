@@ -15,7 +15,7 @@
   --bg: #f4f1ee; --panel: #fbfaf8; --fg: #1f1d1b; --muted: #6d665f; --line: #e2dcd5;
   --land: #f1ece6; --water: #c9dbe6; --water-edge: #a9c3d3; --street: #ffffff; --street-edge: #ddd5cc;
   --minor: #d9cfc4; --major: #b9a898; --rail: #8a8079; --runway: #c3b9ae; --ring: #8a8079;
-  --telstra: #1d5fd1; --optus: #c98a00; --tpg: #cf2f4b; --chip: #ece7e1; --focus: #1d5fd1;
+  --telstra: #0057d9; --optus: #fdcc08; --tpg: #e60000; --optus-cov: #d9a400; --chip: #ece7e1; --focus: #1d5fd1;
   --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --cond: "IBM Plex Sans Condensed", "IBM Plex Sans", system-ui, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
@@ -24,12 +24,12 @@
   --bg: #161515; --panel: #1d1c1b; --fg: #ece8e3; --muted: #a39b93; --line: #34312e;
   --land: #1a1918; --water: #1f3340; --water-edge: #2c4757; --street: #3a3633; --street-edge: #2a2725;
   --minor: #4a443f; --major: #6e6359; --rail: #857b72; --runway: #4a443f; --ring: #8f857c;
-  --telstra: #5b93ff; --optus: #f0b429; --tpg: #ff5f7b; --chip: #2b2927; --focus: #5b93ff; color-scheme: dark } }
+  --telstra: #4f8dff; --optus: #fdcc08; --tpg: #ff4040; --optus-cov: #fdcc08; --chip: #2b2927; --focus: #5b93ff; color-scheme: dark } }
 :root[data-theme="dark"] {
   --bg: #161515; --panel: #1d1c1b; --fg: #ece8e3; --muted: #a39b93; --line: #34312e;
   --land: #1a1918; --water: #1f3340; --water-edge: #2c4757; --street: #3a3633; --street-edge: #2a2725;
   --minor: #4a443f; --major: #6e6359; --rail: #857b72; --runway: #4a443f; --ring: #8f857c;
-  --telstra: #5b93ff; --optus: #f0b429; --tpg: #ff5f7b; --chip: #2b2927; --focus: #5b93ff; color-scheme: dark }
+  --telstra: #4f8dff; --optus: #fdcc08; --tpg: #ff4040; --optus-cov: #fdcc08; --chip: #2b2927; --focus: #5b93ff; color-scheme: dark }
 
 html, body { height: 100%; }
 body { background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 14px; }
@@ -66,6 +66,8 @@ h1 { font-family: var(--cond); font-weight: 600; font-size: 22px; letter-spacing
 .row .who { grid-column: 1 / -1; display: flex; gap: 4px; }
 .tag { font-size: 11px; font-weight: 600; padding: 1px 6px; border-radius: 3px; color: #fff; }
 .tag.Telstra { background: var(--telstra); } .tag.Optus { background: var(--optus); color: #1f1d1b; } .tag.TPG { background: var(--tpg); }
+.share { font-size: 12.5px; line-height: 1.45; margin: 10px 0 0; padding: 8px 10px; border-left: 3px solid var(--tpg);
+  background: var(--chip); border-radius: 0 6px 6px 0; }
 .empty { color: var(--muted); padding: 10px 2px; }
 
 .cov { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
@@ -141,6 +143,7 @@ button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
     <section>
       <p class="label">Carriers</p>
       <div class="carriers" id="carriers"></div>
+      <p class="share">Vodafone (TPG Telecom) has no towers of its own around Kalgoorlie. Since January 2025, Vodafone, TPG, iiNet, Lebara and felix phones in regional Australia use the Optus network. The red Vodafone markers are TPG's 700 MHz spectrum licences, which Optus runs from its own towers.</p>
     </section>
 
     <section id="baseSec" hidden>
@@ -167,7 +170,7 @@ button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
     </section>
 
     <footer class="foot">
-      <p>Each marker is one ACMA Register of Radiocommunications Licences site carrying a Telstra, Optus or TPG (Vodafone) spectrum or PMTS licence. Backhaul links are left out. Bands come from registered transmit frequencies. The register lists licensed equipment, so it can differ from what a carrier has switched on.</p>
+      <p>Each marker is one ACMA Register of Radiocommunications Licences site carrying a Telstra, Optus or TPG (Vodafone) spectrum or PMTS licence. Backhaul links are left out. Bands come from registered transmit frequencies. Vodafone markers show TPG Telecom licences; under the Optus–TPG regional network sharing agreement (ACCC cleared September 2024, live January 2025) those transmitters sit on Optus sites and Vodafone customers roam onto Optus here. The register lists licensed equipment, so it can differ from what a carrier has switched on.</p>
       <p>Coverage is a terrain-only estimate: SPLAT! ITWOM over the Geoscience Australia 1-second (about 30 m) elevation model, a handset at 1.5 m outdoors, and each sector's registered EIRP, height and azimuth. A generic 65° panel pattern and 2° downtilt are assumed where the register doesn't give tilt (4° for 3.5 GHz). The 5G layers add the ITU-R P.2108 median loss for trees and buildings around the handset. The 4G layers use terrain only, so read them as outdoor, open-ground coverage; in town and indoors they will be optimistic. The fringe level is where a phone may get signal but struggle to send back. Sites more than 25 km out are not included, so the edge of the circle reads weaker than it is. Click a site to see what it covers on its own; pick another carrier or layer for that site in its popup.</p>
       <p id="src"></p>
     </footer>
@@ -178,7 +181,8 @@ button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 const CARRIERS = ["Telstra", "Optus", "TPG"];
-const LABELS = { Telstra: "Telstra", Optus: "Optus", TPG: "TPG / Vodafone" };
+const LABELS = { Telstra: "Telstra", Optus: "Optus", TPG: "Vodafone / TPG" };
+const SHORT = { Telstra: "Telstra", Optus: "Optus", TPG: "Vodafone" };
 const BAND_ORDER = ["700", "850", "900", "1800", "2100", "2300", "2600", "3500 (5G)", "26G (5G)"];
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 
@@ -217,12 +221,12 @@ function icon(cs) {
 function popup(s) {
   const rows = CARRIERS.filter(c => s.carriers[c]).map(c => {
     const d = s.carriers[c];
-    return `<div class="c"><span class="tag ${c}">${c}</span><div class="fq">${d.bands.map(b => `<span>${b}</span>`).join("") || "<span>rx only</span>"}</div>
+    return `<div class="c"><span class="tag ${c}">${SHORT[c]}</span><div class="fq">${d.bands.map(b => `<span>${b}</span>`).join("") || "<span>rx only</span>"}</div>
       <div class="lic">Lic ${d.licences.join(", ")}</div></div>`;
   }).join("");
   const sl = siteLayers(s);
   const sc = sl.length ? `<div class="sc"><p class="label">Coverage from this site alone</p><div class="bands">${
-    sl.map((x, i) => `<button class="band" data-site="${s.id}" data-i="${i}" aria-pressed="${covSel === x}">${x.carrier} ${x.layer.toUpperCase()}</button>`).join("")}</div></div>` : "";
+    sl.map((x, i) => `<button class="band" data-site="${s.id}" data-i="${i}" aria-pressed="${covSel === x}">${SHORT[x.carrier]} ${x.layer.toUpperCase()}</button>`).join("")}</div></div>` : "";
   return `<div class="pop"><h3>${esc(s.name)}</h3>
     <div class="meta">${s.lat.toFixed(5)}, ${s.lon.toFixed(5)} · ${s.km} km from Kalgoorlie · RRL site ${s.id}</div>${rows}${sc}</div>`;
 }
@@ -276,7 +280,7 @@ function render() {
     const b = document.createElement("button");
     b.className = "row";
     b.innerHTML = `<span class="nm">${esc(s.name)}</span><span class="km">${s.km.toFixed(1)} km</span>
-      <span class="who">${cs.map(c => `<span class="tag ${c}">${c}</span>`).join("")}</span>`;
+      <span class="who">${cs.map(c => `<span class="tag ${c}">${SHORT[c]}</span>`).join("")}</span>`;
     b.onclick = () => { map.flyTo([s.lat, s.lon], Math.max(map.getZoom(), 14), { duration: .6 });
       siteCoverage(s); setTimeout(() => markers.get(s.id)?.openPopup(), 650);
       if (matchMedia("(max-width: 720px)").matches) document.getElementById("map").scrollIntoView({ behavior: "smooth" }); };
@@ -372,7 +376,7 @@ async function showCoverage(L_) {
   const cv = document.createElement("canvas"); cv.width = img.width; cv.height = img.height;
   const ctx = cv.getContext("2d"); ctx.drawImage(img, 0, 0);
   const d = ctx.getImageData(0, 0, cv.width, cv.height), px = d.data;
-  const [r, g, b] = hexRGB(css("--" + L_.carrier.toLowerCase()));
+  const [r, g, b] = hexRGB(css("--" + L_.carrier.toLowerCase() + "-cov") || css("--" + L_.carrier.toLowerCase()));
   for (let i = 0; i < px.length; i += 4) {
     const lvl = Math.round(px[i] / 85);
     px[i] = r; px[i + 1] = g; px[i + 2] = b; px[i + 3] = Math.round(LEVEL_ALPHA[lvl] * 255);
@@ -387,7 +391,7 @@ async function showCoverage(L_) {
     <span>${LEVEL_NAME[lvl]}<span class="db">≥ ${th[i]} dBm</span></span>
     <span class="pct">${pct[keys[i]]}%</span></div>`).join("");
   legend.hidden = false;
-  note.textContent = `${L_.site ? "This site only, as if no other site were on air. " : ""}${LABELS[L_.carrier]} ${L_.layer === "4g" ? "4G low band (700/850/900 MHz)" : "5G 3.5 GHz"}. Signal levels are estimated RSRP. Percentages are the share of the ${COV.radius_km} km circle at or above each level.`;
+  note.textContent = `${L_.site ? "This site only, as if no other site were on air. " : ""}${L_.carrier === "TPG" ? "Only TPG's own 700 MHz spectrum on Optus towers. Vodafone phones also use the rest of the Optus network here, so in practice their coverage matches Optus. " : ""}${LABELS[L_.carrier]} ${L_.layer === "4g" ? "4G low band (700/850/900 MHz)" : "5G 3.5 GHz"}. Signal levels are estimated RSRP. Percentages are the share of the ${COV.radius_km} km circle at or above each level.`;
   note.hidden = false;
 }
 
@@ -412,7 +416,7 @@ function covControls() {
     const ls = COV.layers.filter(x => x.layer === lay);
     if (!ls.length) return;
     const h = document.createElement("div"); h.className = "gl"; h.textContent = title; box.appendChild(h);
-    CARRIERS.forEach(c => { const x = ls.find(l => l.carrier === c); if (x) mk(c, x); });
+    CARRIERS.forEach(c => { const x = ls.find(l => l.carrier === c); if (x) mk(SHORT[c], x); });
   });
 }
 
