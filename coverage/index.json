@@ -1,0 +1,78 @@
+{
+ "bounds": [
+  [
+   -30.991544017247573,
+   121.18378020785005
+  ],
+  [
+   -30.506455982752424,
+   121.74821979214994
+  ]
+ ],
+ "radius_km": 25,
+ "layers": [
+  {
+   "carrier": "Optus",
+   "layer": "4g",
+   "file": "coverage/optus-4g.png",
+   "area_pct": {
+    "strong": 69.8,
+    "good": 93.3,
+    "fringe": 99.0
+   }
+  },
+  {
+   "carrier": "Optus",
+   "layer": "5g",
+   "file": "coverage/optus-5g.png",
+   "area_pct": {
+    "strong": 0.6,
+    "good": 1.7,
+    "fringe": 2.7
+   }
+  },
+  {
+   "carrier": "TPG",
+   "layer": "4g",
+   "file": "coverage/tpg-4g.png",
+   "area_pct": {
+    "strong": 56.2,
+    "good": 89.8,
+    "fringe": 98.3
+   }
+  },
+  {
+   "carrier": "Telstra",
+   "layer": "4g",
+   "file": "coverage/telstra-4g.png",
+   "area_pct": {
+    "strong": 57.3,
+    "good": 92.4,
+    "fringe": 99.5
+   }
+  },
+  {
+   "carrier": "Telstra",
+   "layer": "5g",
+   "file": "coverage/telstra-5g.png",
+   "area_pct": {
+    "strong": 0.6,
+    "good": 2.1,
+    "fringe": 3.0
+   }
+  }
+ ],
+ "levels": {
+  "4g": [
+   -95.0,
+   -105.0,
+   -115.0
+  ],
+  "5g": [
+   -95.0,
+   -105.0,
+   -110.0
+  ]
+ },
+ "rx_height_m": 1.5
+}

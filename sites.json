@@ -1,0 +1,614 @@
+{
+ "centre": [
+  -30.749,
+  121.466
+ ],
+ "radius_km": 25,
+ "fetched": "2026-12-02",
+ "sites": [
+  {
+   "id": "9015614",
+   "name": "Optus Rooftop Site WorkPac/GWN 353 Hannan Street KALGOORLIE",
+   "lat": -30.750232,
+   "lon": 121.470069,
+   "km": 0.4,
+   "carriers": {
+    "TPG": {
+     "bands": [
+      "700"
+     ],
+     "licences": [
+      "10391286"
+     ]
+    },
+    "Optus": {
+     "bands": [
+      "700",
+      "900",
+      "1800",
+      "2100",
+      "2600",
+      "3500 (5G)"
+     ],
+     "licences": [
+      "10094267/265",
+      "10278519/112",
+      "12250870",
+      "12468165",
+      "9469858",
+      "9469864"
+     ]
+    }
+   }
+  },
+  {
+   "id": "9001925",
+   "name": "Telstra BTS, 4th Floor Mercure Hotel 45 Egan Street KALGOORLIE",
+   "lat": -30.746101,
+   "lon": 121.476359,
+   "km": 1.0,
+   "carriers": {
+    "Telstra": {
+     "bands": [
+      "700",
+      "850",
+      "1800",
+      "2100",
+      "2600",
+      "3500 (5G)"
+     ],
+     "licences": [
+      "12250879",
+      "12468015",
+      "1927815/2",
+      "1939112/1",
+      "9263433",
+      "9469862",
+      "9469871"
+     ]
+    }
+   }
+  },
+  {
+   "id": "9016380",
+   "name": "Telstra Site Racecourse Meldrum Av KALGOORLIE",
+   "lat": -30.760641,
+   "lon": 121.464879,
+   "km": 1.3,
+   "carriers": {
+    "Telstra": {
+     "bands": [
+      "850",
+      "2100"
+     ],
+     "licences": [
+      "1927815/2",
+      "9263433"
+     ]
+    }
+   }
+  },
+  {
+   "id": "135641",
+   "name": "Kalgoorlie Boulder Race Club Kingston Court KALGOORLIE",
+   "lat": -30.761254,
+   "lon": 121.4648,
+   "km": 1.4,
+   "carriers": {
+    "Telstra": {
+     "bands": [
+      "2100"
+     ],
+     "licences": [
+      "1927815/2"
+     ]
+    }
+   }
+  },
+  {
+   "id": "10009969",
+   "name": "Telstra Site Lot 4880, Marshall St West Lamington",
+   "lat": -30.751649,
+   "lon": 121.451116,
+   "km": 1.5,
+   "carriers": {
+    "Telstra": {
+     "bands": [
+      "700",
+      "850",
+      "2600",
+      "3500 (5G)"
+     ],
+     "licences": [
+      "12250879",
+      "12468015",
+      "9263433",
+      "9469862",
+      "9469871"
+     ]
+    }
+   }
+  },
+  {
+   "id": "601107",
+   "name": "Optus Mt Charlotte Reservoir KALGOORLIE",
+   "lat": -30.738329,
+   "lon": 121.478635,
+   "km": 1.7,
+   "carriers": {
+    "TPG": {
+     "bands": [
+      "700"
+     ],
+     "licences": [
+      "10391286"
+     ]
+    },
+    "Optus": {
+     "bands": [
+      "700",
+      "900",
+      "1800",
+      "2100",
+      "2600"
+     ],
+     "licences": [
+      "10094267/265",
+      "10278519/112",
+      "12468165",
+      "9469858",
+      "9469864"
+     ]
+    }
+   }
+  },
+  {
+   "id": "134964",
+   "name": "Optus Site Kalgoorlie Sutherland Rd KALGOORLIE",
+   "lat": -30.738178,
+   "lon": 121.478805,
+   "km": 1.7,
+   "carriers": {
+    "Optus": {
+     "bands": [
+      "700",
+      "2100",
+      "2600"
+     ],
+     "licences": [
+      "10094267/265",
+      "9469858",
+      "9469864"
+     ]
+    }
+   }
+  },
+  {
+   "id": "9012779",
+   "name": "Telstra RBS Site Lot 4876 Speculation Road KALGOORLIE",
+   "lat": -30.765621,
+   "lon": 121.466439,
+   "km": 1.8,
+   "carriers": {
+    "TPG": {
+     "bands": [
+      "700"
+     ],
+     "licences": [
+      "10391286"
+     ]
+    },
+    "Optus": {
+     "bands": [
+      "700",
+      "900",
+      "1800",
+      "2100",
+      "2600",
+      "3500 (5G)"
+     ],
+     "licences": [
+      "10094267/265",
+      "10278519/112",
+      "12250870",
+      "12468165",
+      "9469858",
+      "9469864"
+     ]
+    },
+    "Telstra": {
+     "bands": [
+      "700",
+      "850",
+      "2100",
+      "2600"
+     ],
+     "licences": [
+      "12468015",
+      "1927815/2",
+      "9263433",
+      "9469862",
+      "9469871"
+     ]
+    }
+   }
+  },
+  {
+   "id": "29537",
+   "name": "Telstra Radio Terminal Near Mt Charlotte KALGOORLIE",
+   "lat": -30.734742,
+   "lon": 121.483528,
+   "km": 2.3,
+   "carriers": {
+    "Telstra": {
+     "bands": [
+      "700",
+      "850",
+      "1800",
+      "2100",
+      "2600",
+      "3500 (5G)"
+     ],
+     "licences": [
+      "12250879",
+      "12468015",
+      "1927815/2",
+      "1939112/1",
+      "9263433",
+      "9469862",
+      "9469871"
+     ]
+    }
+   }
+  },
+  {
+   "id": "9002013",
+   "name": "Telstra BTS KCGM Flimston Mill Water Tower Black Street KALGOORLIE",
+   "lat": -30.767581,
+   "lon": 121.48789,
+   "km": 2.9,
+   "carriers": {
+    "Telstra": {
+     "bands": [
+      "850"
+     ],
+     "licences": [
+      "9263433"
+     ]
+    }
+   }
+  },
+  {
+   "id": "600914",
+   "name": "Telstra Site Lot 16 Keogh Way Kalgoorlie West KALGOORLIE",
+   "lat": -30.775384,
+   "lon": 121.442214,
+   "km": 3.7,
+   "carriers": {
+    "Telstra": {
+     "bands": [
+      "700",
+      "850",
+      "1800",
+      "2100",
+      "2600"
+     ],
+     "licences": [
+      "12468015",
+      "1927815/2",
+      "9263433",
+      "9469862",
+      "9469871",
+      "9906148/1"
+     ]
+    }
+   }
+  },
+  {
+   "id": "135357",
+   "name": "7 KEOGH WAY WEST KALGOORIE",
+   "lat": -30.77659,
+   "lon": 121.443417,
+   "km": 3.8,
+   "carriers": {
+    "TPG": {
+     "bands": [
+      "700"
+     ],
+     "licences": [
+      "10391286"
+     ]
+    },
+    "Optus": {
+     "bands": [
+      "700",
+      "900",
+      "1800",
+      "2100",
+      "2600",
+      "3500 (5G)"
+     ],
+     "licences": [
+      "10094267/265",
+      "10278519/112",
+      "12250870",
+      "12468165",
+      "9469858",
+      "9469864"
+     ]
+    }
+   }
+  },
+  {
+   "id": "601471",
+   "name": "Telstra/Optus Site Kalgoorlie Abrasive Blasting 3 Pauley Court BOULDER",
+   "lat": -30.775552,
+   "lon": 121.490673,
+   "km": 3.8,
+   "carriers": {
+    "TPG": {
+     "bands": [
+      "700"
+     ],
+     "licences": [
+      "10391286"
+     ]
+    },
+    "Telstra": {
+     "bands": [
+      "700",
+      "850",
+      "1800",
+      "2100",
+      "2600",
+      "3500 (5G)"
+     ],
+     "licences": [
+      "12250879",
+      "12468015",
+      "1927815/2",
+      "9263433",
+      "9469862",
+      "9469871",
+      "9906148/1"
+     ]
+    },
+    "Optus": {
+     "bands": [
+      "700",
+      "900",
+      "1800",
+      "2100",
+      "2600"
+     ],
+     "licences": [
+      "10094267/265",
+      "10278519/112",
+      "12468165",
+      "9469858",
+      "9469864"
+     ]
+    }
+   }
+  },
+  {
+   "id": "9001927",
+   "name": "BAI Comms Site Peters Hill  Graeme St KARLKURLA",
+   "lat": -30.717301,
+   "lon": 121.44018,
+   "km": 4.3,
+   "carriers": {
+    "TPG": {
+     "bands": [
+      "700",
+      "850"
+     ],
+     "licences": [
+      "10391286",
+      "9263429"
+     ]
+    },
+    "Optus": {
+     "bands": [
+      "700",
+      "900",
+      "1800",
+      "2100",
+      "3500 (5G)"
+     ],
+     "licences": [
+      "10094267/265",
+      "10278519/112",
+      "12250870",
+      "12468165",
+      "9469858"
+     ]
+    },
+    "Telstra": {
+     "bands": [
+      "700",
+      "850",
+      "2100",
+      "2600",
+      "3500 (5G)"
+     ],
+     "licences": [
+      "12250879",
+      "12468015",
+      "1927815/2",
+      "9263433",
+      "9469862",
+      "9469871"
+     ]
+    }
+   }
+  },
+  {
+   "id": "10035825",
+   "name": "30 m monopole, 110 m NE of KCGM Open Pit Office Brown Hill",
+   "lat": -30.76393,
+   "lon": 121.51368,
+   "km": 4.8,
+   "carriers": {
+    "Telstra": {
+     "bands": [
+      "700",
+      "850"
+     ],
+     "licences": [
+      "12468015",
+      "9263433",
+      "9469862"
+     ]
+    }
+   }
+  },
+  {
+   "id": "101191",
+   "name": "Vodafone/Optus Site Celebration Rd Mount Hunt BOULDER",
+   "lat": -30.846035,
+   "lon": 121.50812,
+   "km": 11.5,
+   "carriers": {
+    "TPG": {
+     "bands": [
+      "700"
+     ],
+     "licences": [
+      "10391286"
+     ]
+    },
+    "Telstra": {
+     "bands": [
+      "700",
+      "850",
+      "2100"
+     ],
+     "licences": [
+      "12468015",
+      "1927815/2",
+      "9263433",
+      "9469862"
+     ]
+    },
+    "Optus": {
+     "bands": [
+      "700",
+      "900",
+      "2600"
+     ],
+     "licences": [
+      "12468165",
+      "9469858",
+      "9469864"
+     ]
+    }
+   }
+  },
+  {
+   "id": "29616",
+   "name": "Nickel Smelter Main Stack KALGOORLIE",
+   "lat": -30.872809,
+   "lon": 121.484527,
+   "km": 13.9,
+   "carriers": {
+    "Telstra": {
+     "bands": [
+      "700",
+      "850",
+      "2100"
+     ],
+     "licences": [
+      "1927815/2",
+      "9263433",
+      "9469862"
+     ]
+    }
+   }
+  },
+  {
+   "id": "10008614",
+   "name": "KURRAWANG 220378off Sharpe Drive Mt Burges",
+   "lat": -30.828623,
+   "lon": 121.327518,
+   "km": 15.9,
+   "carriers": {
+    "TPG": {
+     "bands": [
+      "700"
+     ],
+     "licences": [
+      "10391286"
+     ]
+    },
+    "Optus": {
+     "bands": [
+      "700",
+      "900"
+     ],
+     "licences": [
+      "12468165",
+      "9469858"
+     ]
+    }
+   }
+  },
+  {
+   "id": "29493",
+   "name": "Kanowna Belle Goldmines KANOWNA",
+   "lat": -30.603758,
+   "lon": 121.57876,
+   "km": 19.4,
+   "carriers": {
+    "Telstra": {
+     "bands": [
+      "700"
+     ],
+     "licences": [
+      "9469862"
+     ]
+    }
+   }
+  },
+  {
+   "id": "601148",
+   "name": "GSM site Karri Road KANOWNA",
+   "lat": -30.602183,
+   "lon": 121.607551,
+   "km": 21.2,
+   "carriers": {
+    "Telstra": {
+     "bands": [
+      "850",
+      "2100"
+     ],
+     "licences": [
+      "1927815/2",
+      "9263433"
+     ]
+    }
+   }
+  },
+  {
+   "id": "29684",
+   "name": "Australian Rail Track Site GOLDEN HILL",
+   "lat": -30.856952,
+   "lon": 121.677617,
+   "km": 23.5,
+   "carriers": {
+    "Telstra": {
+     "bands": [
+      "700",
+      "850",
+      "2100"
+     ],
+     "licences": [
+      "1927815/2",
+      "9263433",
+      "9469862"
+     ]
+    }
+   }
+  }
+ ]
+}

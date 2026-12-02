@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kalgoorlie Mobile Sites</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600&display=swap">
+<style>
+.leaflet-image-layer,.leaflet-layer,.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-pane,.leaflet-pane>canvas,.leaflet-pane>svg,.leaflet-tile,.leaflet-tile-container,.leaflet-zoom-box{position:absolute;left:0;top:0}.leaflet-container{overflow:hidden}.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-tile{-webkit-user-select:none;-moz-user-select:none;user-select:none;-webkit-user-drag:none}.leaflet-tile::selection{background:0 0}.leaflet-safari .leaflet-tile{image-rendering:-webkit-optimize-contrast}.leaflet-safari .leaflet-tile-container{width:1600px;height:1600px;-webkit-transform-origin:0 0}.leaflet-marker-icon,.leaflet-marker-shadow{display:block}.leaflet-container .leaflet-overlay-pane svg{max-width:none!important;max-height:none!important}.leaflet-container .leaflet-marker-pane img,.leaflet-container .leaflet-shadow-pane img,.leaflet-container .leaflet-tile,.leaflet-container .leaflet-tile-pane img,.leaflet-container img.leaflet-image-layer{max-width:none!important;max-height:none!important;width:auto;padding:0}.leaflet-container img.leaflet-tile{mix-blend-mode:plus-lighter}.leaflet-container.leaflet-touch-zoom{-ms-touch-action:pan-x pan-y;touch-action:pan-x pan-y}.leaflet-container.leaflet-touch-drag{-ms-touch-action:pinch-zoom;touch-action:none;touch-action:pinch-zoom}.leaflet-container.leaflet-touch-drag.leaflet-touch-zoom{-ms-touch-action:none;touch-action:none}.leaflet-container{-webkit-tap-highlight-color:transparent}.leaflet-container a{-webkit-tap-highlight-color:rgba(51,181,229,.4)}.leaflet-tile{filter:inherit;visibility:hidden}.leaflet-tile-loaded{visibility:inherit}.leaflet-zoom-box{width:0;height:0;-moz-box-sizing:border-box;box-sizing:border-box;z-index:800}.leaflet-overlay-pane svg{-moz-user-select:none}.leaflet-pane{z-index:400}.leaflet-tile-pane{z-index:200}.leaflet-overlay-pane{z-index:400}.leaflet-shadow-pane{z-index:500}.leaflet-marker-pane{z-index:600}.leaflet-tooltip-pane{z-index:650}.leaflet-popup-pane{z-index:700}.leaflet-map-pane canvas{z-index:100}.leaflet-map-pane svg{z-index:200}.leaflet-vml-shape{width:1px;height:1px}.lvml{behavior:url(#default#VML);display:inline-block;position:absolute}.leaflet-control{position:relative;z-index:800;pointer-events:visiblePainted;pointer-events:auto}.leaflet-bottom,.leaflet-top{position:absolute;z-index:1000;pointer-events:none}.leaflet-top{top:0}.leaflet-right{right:0}.leaflet-bottom{bottom:0}.leaflet-left{left:0}.leaflet-control{float:left;clear:both}.leaflet-right .leaflet-control{float:right}.leaflet-top .leaflet-control{margin-top:10px}.leaflet-bottom .leaflet-control{margin-bottom:10px}.leaflet-left .leaflet-control{margin-left:10px}.leaflet-right .leaflet-control{margin-right:10px}.leaflet-fade-anim .leaflet-popup{opacity:0;-webkit-transition:opacity .2s linear;-moz-transition:opacity .2s linear;transition:opacity .2s linear}.leaflet-fade-anim .leaflet-map-pane .leaflet-popup{opacity:1}.leaflet-zoom-animated{-webkit-transform-origin:0 0;-ms-transform-origin:0 0;transform-origin:0 0}svg.leaflet-zoom-animated{will-change:transform}.leaflet-zoom-anim .leaflet-zoom-animated{-webkit-transition:-webkit-transform .25s cubic-bezier(0,0,.25,1);-moz-transition:-moz-transform .25s cubic-bezier(0,0,.25,1);transition:transform .25s cubic-bezier(0,0,.25,1)}.leaflet-pan-anim .leaflet-tile,.leaflet-zoom-anim .leaflet-tile{-webkit-transition:none;-moz-transition:none;transition:none}.leaflet-zoom-anim .leaflet-zoom-hide{visibility:hidden}.leaflet-interactive{cursor:pointer}.leaflet-grab{cursor:-webkit-grab;cursor:-moz-grab;cursor:grab}.leaflet-crosshair,.leaflet-crosshair .leaflet-interactive{cursor:crosshair}.leaflet-control,.leaflet-popup-pane{cursor:auto}.leaflet-dragging .leaflet-grab,.leaflet-dragging .leaflet-grab .leaflet-interactive,.leaflet-dragging .leaflet-marker-draggable{cursor:move;cursor:-webkit-grabbing;cursor:-moz-grabbing;cursor:grabbing}.leaflet-image-layer,.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-pane>svg path,.leaflet-tile-container{pointer-events:none}.leaflet-image-layer.leaflet-interactive,.leaflet-marker-icon.leaflet-interactive,.leaflet-pane>svg path.leaflet-interactive,svg.leaflet-image-layer.leaflet-interactive path{pointer-events:visiblePainted;pointer-events:auto}.leaflet-container{background:#ddd;outline-offset:1px}.leaflet-container a{color:#0078a8}.leaflet-zoom-box{border:2px dotted #38f;background:rgba(255,255,255,.5)}.leaflet-container{font-family:"Helvetica Neue",Arial,Helvetica,sans-serif;font-size:12px;font-size:.75rem;line-height:1.5}.leaflet-bar{box-shadow:0 1px 5px rgba(0,0,0,.65);border-radius:4px}.leaflet-bar a{background-color:#fff;border-bottom:1px solid #ccc;width:26px;height:26px;line-height:26px;display:block;text-align:center;text-decoration:none;color:#000}.leaflet-bar a,.leaflet-control-layers-toggle{background-position:50% 50%;background-repeat:no-repeat;display:block}.leaflet-bar a:focus,.leaflet-bar a:hover{background-color:#f4f4f4}.leaflet-bar a:first-child{border-top-left-radius:4px;border-top-right-radius:4px}.leaflet-bar a:last-child{border-bottom-left-radius:4px;border-bottom-right-radius:4px;border-bottom:none}.leaflet-bar a.leaflet-disabled{cursor:default;background-color:#f4f4f4;color:#bbb}.leaflet-touch .leaflet-bar a{width:30px;height:30px;line-height:30px}.leaflet-touch .leaflet-bar a:first-child{border-top-left-radius:2px;border-top-right-radius:2px}.leaflet-touch .leaflet-bar a:last-child{border-bottom-left-radius:2px;border-bottom-right-radius:2px}.leaflet-control-zoom-in,.leaflet-control-zoom-out{font:bold 18px 'Lucida Console',Monaco,monospace;text-indent:1px}.leaflet-touch .leaflet-control-zoom-in,.leaflet-touch .leaflet-control-zoom-out{font-size:22px}.leaflet-control-layers{box-shadow:0 1px 5px rgba(0,0,0,.4);background:#fff;border-radius:5px}.leaflet-control-layers-toggle{background-image:url(images/layers.png);width:36px;height:36px}.leaflet-retina .leaflet-control-layers-toggle{background-image:url(images/layers-2x.png);background-size:26px 26px}.leaflet-touch .leaflet-control-layers-toggle{width:44px;height:44px}.leaflet-control-layers .leaflet-control-layers-list,.leaflet-control-layers-expanded .leaflet-control-layers-toggle{display:none}.leaflet-control-layers-expanded .leaflet-control-layers-list{display:block;position:relative}.leaflet-control-layers-expanded{padding:6px 10px 6px 6px;color:#333;background:#fff}.leaflet-control-layers-scrollbar{overflow-y:scroll;overflow-x:hidden;padding-right:5px}.leaflet-control-layers-selector{margin-top:2px;position:relative;top:1px}.leaflet-control-layers label{display:block;font-size:13px;font-size:1.08333em}.leaflet-control-layers-separator{height:0;border-top:1px solid #ddd;margin:5px -10px 5px -6px}.leaflet-default-icon-path{background-image:url(images/marker-icon.png)}.leaflet-container .leaflet-control-attribution{background:#fff;background:rgba(255,255,255,.8);margin:0}.leaflet-control-attribution,.leaflet-control-scale-line{padding:0 5px;color:#333;line-height:1.4}.leaflet-control-attribution a{text-decoration:none}.leaflet-control-attribution a:focus,.leaflet-control-attribution a:hover{text-decoration:underline}.leaflet-attribution-flag{display:inline!important;vertical-align:baseline!important;width:1em;height:.6669em}.leaflet-left .leaflet-control-scale{margin-left:5px}.leaflet-bottom .leaflet-control-scale{margin-bottom:5px}.leaflet-control-scale-line{border:2px solid #777;border-top:none;line-height:1.1;padding:2px 5px 1px;white-space:nowrap;-moz-box-sizing:border-box;box-sizing:border-box;background:rgba(255,255,255,.8);text-shadow:1px 1px #fff}.leaflet-control-scale-line:not(:first-child){border-top:2px solid #777;border-bottom:none;margin-top:-2px}.leaflet-control-scale-line:not(:first-child):not(:last-child){border-bottom:2px solid #777}.leaflet-touch .leaflet-bar,.leaflet-touch .leaflet-control-attribution,.leaflet-touch .leaflet-control-layers{box-shadow:none}.leaflet-touch .leaflet-bar,.leaflet-touch .leaflet-control-layers{border:2px solid rgba(0,0,0,.2);background-clip:padding-box}.leaflet-popup{position:absolute;text-align:center;margin-bottom:20px}.leaflet-popup-content-wrapper{padding:1px;text-align:left;border-radius:12px}.leaflet-popup-content{margin:13px 24px 13px 20px;line-height:1.3;font-size:13px;font-size:1.08333em;min-height:1px}.leaflet-popup-content p{margin:17px 0;margin:1.3em 0}.leaflet-popup-tip-container{width:40px;height:20px;position:absolute;left:50%;margin-top:-1px;margin-left:-20px;overflow:hidden;pointer-events:none}.leaflet-popup-tip{width:17px;height:17px;padding:1px;margin:-10px auto 0;pointer-events:auto;-webkit-transform:rotate(45deg);-moz-transform:rotate(45deg);-ms-transform:rotate(45deg);transform:rotate(45deg)}.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#fff;color:#333;box-shadow:0 3px 14px rgba(0,0,0,.4)}.leaflet-container a.leaflet-popup-close-button{position:absolute;top:0;right:0;border:none;text-align:center;width:24px;height:24px;font:16px/24px Tahoma,Verdana,sans-serif;color:#757575;text-decoration:none;background:0 0}.leaflet-container a.leaflet-popup-close-button:focus,.leaflet-container a.leaflet-popup-close-button:hover{color:#585858}.leaflet-popup-scrolled{overflow:auto}.leaflet-oldie .leaflet-popup-content-wrapper{-ms-zoom:1}.leaflet-oldie .leaflet-popup-tip{width:24px;margin:0 auto}.leaflet-oldie .leaflet-control-layers,.leaflet-oldie .leaflet-control-zoom,.leaflet-oldie .leaflet-popup-content-wrapper,.leaflet-oldie .leaflet-popup-tip{border:1px solid #999}.leaflet-div-icon{background:#fff;border:1px solid #666}.leaflet-tooltip{position:absolute;padding:6px;background-color:#fff;border:1px solid #fff;border-radius:3px;color:#222;white-space:nowrap;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;pointer-events:none;box-shadow:0 1px 3px rgba(0,0,0,.4)}.leaflet-tooltip.leaflet-interactive{cursor:pointer;pointer-events:auto}.leaflet-tooltip-bottom:before,.leaflet-tooltip-left:before,.leaflet-tooltip-right:before,.leaflet-tooltip-top:before{position:absolute;pointer-events:none;border:6px solid transparent;background:0 0;content:""}.leaflet-tooltip-bottom{margin-top:6px}.leaflet-tooltip-top{margin-top:-6px}.leaflet-tooltip-bottom:before,.leaflet-tooltip-top:before{left:50%;margin-left:-6px}.leaflet-tooltip-top:before{bottom:0;margin-bottom:-12px;border-top-color:#fff}.leaflet-tooltip-bottom:before{top:0;margin-top:-12px;margin-left:-6px;border-bottom-color:#fff}.leaflet-tooltip-left{margin-left:-6px}.leaflet-tooltip-right{margin-left:6px}.leaflet-tooltip-left:before,.leaflet-tooltip-right:before{top:50%;margin-top:-6px}.leaflet-tooltip-left:before{right:0;margin-right:-12px;border-left-color:#fff}.leaflet-tooltip-right:before{left:0;margin-left:-12px;border-right-color:#fff}@media print{.leaflet-control{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+<style>
+/* Layout: full-height map with a fixed side panel (stacks under the map on phones). */
+:root {
+  --bg: #f4f1ee; --panel: #fbfaf8; --fg: #1f1d1b; --muted: #6d665f; --line: #e2dcd5;
+  --land: #f1ece6; --water: #c9dbe6; --water-edge: #a9c3d3; --street: #ffffff; --street-edge: #ddd5cc;
+  --minor: #d9cfc4; --major: #b9a898; --rail: #8a8079; --runway: #c3b9ae; --ring: #8a8079;
+  --telstra: #1d5fd1; --optus: #c98a00; --tpg: #cf2f4b; --chip: #ece7e1; --focus: #1d5fd1;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --cond: "IBM Plex Sans Condensed", "IBM Plex Sans", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #161515; --panel: #1d1c1b; --fg: #ece8e3; --muted: #a39b93; --line: #34312e;
+  --land: #1a1918; --water: #1f3340; --water-edge: #2c4757; --street: #3a3633; --street-edge: #2a2725;
+  --minor: #4a443f; --major: #6e6359; --rail: #857b72; --runway: #4a443f; --ring: #8f857c;
+  --telstra: #5b93ff; --optus: #f0b429; --tpg: #ff5f7b; --chip: #2b2927; --focus: #5b93ff; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #161515; --panel: #1d1c1b; --fg: #ece8e3; --muted: #a39b93; --line: #34312e;
+  --land: #1a1918; --water: #1f3340; --water-edge: #2c4757; --street: #3a3633; --street-edge: #2a2725;
+  --minor: #4a443f; --major: #6e6359; --rail: #857b72; --runway: #4a443f; --ring: #8f857c;
+  --telstra: #5b93ff; --optus: #f0b429; --tpg: #ff5f7b; --chip: #2b2927; --focus: #5b93ff; color-scheme: dark }
+
+html, body { height: 100%; }
+body { background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 14px; }
+.app { height: 100%; display: grid; grid-template-columns: 340px 1fr; }
+.panel { background: var(--panel); border-right: 1px solid var(--line); overflow-y: auto; min-width: 0;
+  display: flex; flex-direction: column; gap: 18px;
+  padding-block: 18px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: 16px; }
+#map { background: var(--land); min-height: 0; }
+
+h1 { font-family: var(--cond); font-weight: 600; font-size: 22px; letter-spacing: .01em; margin: 0; text-wrap: balance; }
+.sub { color: var(--muted); margin: 4px 0 0; line-height: 1.45; }
+.label { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 8px; }
+
+.carriers { display: grid; gap: 6px; }
+.carrier { display: grid; grid-template-columns: 14px 1fr auto; align-items: center; gap: 10px;
+  padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: transparent;
+  color: var(--fg); font: inherit; text-align: left; cursor: pointer; }
+.carrier .dot { width: 12px; height: 12px; border-radius: 50%; }
+.carrier .n { font-family: var(--mono); font-variant-numeric: tabular-nums; color: var(--muted); }
+.carrier[aria-pressed="false"] { opacity: .45; }
+.carrier[aria-pressed="false"] .dot { background: transparent !important; box-shadow: inset 0 0 0 2px var(--muted); }
+
+.bands { display: flex; flex-wrap: wrap; gap: 6px; }
+.band { font-family: var(--mono); font-size: 12px; padding: 4px 8px; border-radius: 4px; border: 1px solid var(--line);
+  background: transparent; color: var(--fg); cursor: pointer; }
+.band[aria-pressed="true"] { background: var(--fg); color: var(--panel); border-color: var(--fg); }
+
+.list { display: grid; gap: 0; border-top: 1px solid var(--line); }
+.row { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 9px 2px; border: 0;
+  border-bottom: 1px solid var(--line); background: transparent; color: var(--fg); font: inherit; text-align: left; cursor: pointer; }
+.row:hover { background: var(--chip); }
+.row .nm { font-weight: 500; line-height: 1.3; min-width: 0; overflow-wrap: anywhere; }
+.row .km { font-family: var(--mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.row .who { grid-column: 1 / -1; display: flex; gap: 4px; }
+.tag { font-size: 11px; font-weight: 600; padding: 1px 6px; border-radius: 3px; color: #fff; }
+.tag.Telstra { background: var(--telstra); } .tag.Optus { background: var(--optus); color: #1f1d1b; } .tag.TPG { background: var(--tpg); }
+.empty { color: var(--muted); padding: 10px 2px; }
+
+.cov { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.cov .band { text-align: center; font-family: var(--sans); font-size: 12.5px; padding: 6px 4px; }
+.cov .off { grid-column: 1 / -1; }
+.cov .gl { grid-column: 1 / -1; font-size: 11px; color: var(--muted); margin: 4px 0 -2px; }
+.legend { display: grid; gap: 4px; margin-top: 10px; font-size: 12.5px; }
+.legend[hidden] { display: none; }
+.legend .li { display: grid; grid-template-columns: 18px 1fr auto; gap: 8px; align-items: center; }
+.legend .sw { width: 18px; height: 12px; border-radius: 2px; border: 1px solid var(--line); }
+.legend .pct, .legend .db { font-family: var(--mono); font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.legend .db { margin-left: 6px; }
+.note { font-size: 12px; color: var(--muted); line-height: 1.45; margin: 8px 0 0; }
+.cov-img { image-rendering: auto; }
+.foot { margin-top: auto; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.foot p { margin: 0 0 6px; }
+
+button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* Leaflet overrides */
+.leaflet-container { font-family: var(--sans); background: var(--land); }
+.leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--panel); color: var(--fg); box-shadow: 0 4px 18px rgb(0 0 0 / .25); }
+.leaflet-popup-content { margin: 12px 14px; min-width: 220px; }
+.leaflet-container a.leaflet-popup-close-button { color: var(--muted); }
+.leaflet-bar a, .leaflet-bar a:hover { background: var(--panel); color: var(--fg); border-bottom-color: var(--line); }
+.leaflet-control-attribution { background: color-mix(in srgb, var(--panel) 85%, transparent) !important; color: var(--muted); }
+.leaflet-control-attribution a { color: var(--muted); }
+.place { background: none; border: 0; box-shadow: none; padding: 0; color: var(--muted); font-family: var(--cond);
+  font-weight: 600; letter-spacing: .06em; text-transform: uppercase; font-size: 11px;
+  text-shadow: 0 0 3px var(--land), 0 0 3px var(--land), 0 0 3px var(--land); }
+.place.town { font-size: 14px; color: var(--fg); }
+.place::before { display: none; }
+.lowzoom .place.minor { display: none; }
+.on-streets .place { display: none; }
+.on-sat .place { color: #fff; text-shadow: 0 0 3px #000, 0 0 3px #000, 0 0 4px #000; }
+.on-sat .place.town { color: #fff; }
+.on-sat, .on-streets { background: #2a2a2a; }
+.pop h3 { margin: 0 0 2px; font-size: 14px; line-height: 1.3; font-weight: 600; }
+.pop .meta { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-bottom: 10px; }
+.pop .c { display: grid; grid-template-columns: 62px 1fr; gap: 6px; align-items: start; margin-top: 6px; }
+.pop .fq { display: flex; flex-wrap: wrap; gap: 3px; }
+.pop .fq span { font-family: var(--mono); font-size: 11px; background: var(--chip); padding: 1px 5px; border-radius: 3px; }
+.pop .lic { grid-column: 2; font-family: var(--mono); font-size: 10.5px; color: var(--muted); }
+.site-icon { filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / .35)); }
+
+@media (max-width: 720px) {
+  .app { grid-template-columns: 1fr; grid-template-rows: 62% auto; height: auto; min-height: 100%; }
+  #map { height: 62vh; order: -1; }
+  .panel { border-right: 0; border-top: 1px solid var(--line); overflow: visible;
+    padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+}
+</style>
+<style>body { margin: 0; } [hidden] { display: none !important; }</style>
+<script>window.TILES = true;</script>
+</head>
+<body>
+<div class="app">
+  <aside class="panel">
+    <header>
+      <h1>Kalgoorlie Mobile Sites</h1>
+      <p class="sub" id="sub">Mobile carrier transmitter sites registered with the ACMA.</p>
+    </header>
+
+    <section>
+      <p class="label">Carriers</p>
+      <div class="carriers" id="carriers"></div>
+    </section>
+
+    <section id="baseSec" hidden>
+      <p class="label">Basemap</p>
+      <div class="bands" id="baseBtns"></div>
+    </section>
+
+    <section>
+      <p class="label">Predicted coverage</p>
+      <div class="cov" id="cov"></div>
+      <div class="legend" id="legend" hidden></div>
+      <p class="note" id="covNote" hidden></p>
+    </section>
+
+    <section>
+      <p class="label">Transmit band (MHz)</p>
+      <div class="bands" id="bands"></div>
+    </section>
+
+    <section>
+      <p class="label" id="listLabel">Sites</p>
+      <div class="list" id="list"></div>
+    </section>
+
+    <footer class="foot">
+      <p>Each marker is one ACMA Register of Radiocommunications Licences site carrying a Telstra, Optus or TPG (Vodafone) spectrum or PMTS licence. Backhaul links are left out. Bands come from registered transmit frequencies. The register lists licensed equipment, so it can differ from what a carrier has switched on.</p>
+      <p>Coverage is a terrain-only estimate: SPLAT! ITWOM over the Geoscience Australia 1-second (about 30 m) elevation model, a handset at 1.5 m outdoors, and each sector's registered EIRP, height and azimuth. A generic 65° panel pattern and 2° downtilt are assumed where the register doesn't give tilt (4° for 3.5 GHz). The 5G layers add the ITU-R P.2108 median loss for trees and buildings around the handset. The 4G layers use terrain only, so read them as outdoor, open-ground coverage; in town and indoors they will be optimistic. The fringe level is where a phone may get signal but struggle to send back. Sites more than 25 km out are not included, so the edge of the circle reads weaker than it is.</p>
+      <p id="src"></p>
+    </footer>
+  </aside>
+  <div id="map" role="region" aria-label="Map of mobile sites"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+const CARRIERS = ["Telstra", "Optus", "TPG"];
+const LABELS = { Telstra: "Telstra", Optus: "Optus", TPG: "TPG / Vodafone" };
+const BAND_ORDER = ["700", "850", "900", "1800", "2100", "2300", "2600", "3500 (5G)", "26G (5G)"];
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+const state = { carriers: new Set(CARRIERS), band: null };
+let DATA, BASE, COV, map, baseLayer, siteLayer, ring, covLayer = null, covSel = null;
+const covImg = {};
+const LEVEL_ALPHA = [0, .2, .38, .58];
+const LEVEL_NAME = ["", "Fringe", "Good", "Strong"];
+const markers = new Map();
+
+const map_ = L.map("map", { zoomControl: true, preferCanvas: true, attributionControl: true, minZoom: 8, maxZoom: 16 });
+map = map_;
+map.attributionControl.setPrefix(false);
+
+function pieSVG(cs, size) {
+  const r = size / 2, cx = r, cy = r, inner = r - 1.5;
+  if (cs.length === 1) return `<circle cx="${cx}" cy="${cy}" r="${inner}" fill="${css("--" + cs[0].toLowerCase())}" stroke="#fff" stroke-width="1.5"/>`;
+  let out = "", a0 = -Math.PI / 2;
+  const step = 2 * Math.PI / cs.length;
+  cs.forEach(c => {
+    const a1 = a0 + step, large = step > Math.PI ? 1 : 0;
+    const x0 = cx + inner * Math.cos(a0), y0 = cy + inner * Math.sin(a0);
+    const x1 = cx + inner * Math.cos(a1), y1 = cy + inner * Math.sin(a1);
+    out += `<path d="M${cx},${cy} L${x0},${y0} A${inner},${inner} 0 ${large} 1 ${x1},${y1} Z" fill="${css("--" + c.toLowerCase())}"/>`;
+    a0 = a1;
+  });
+  return out + `<circle cx="${cx}" cy="${cy}" r="${inner}" fill="none" stroke="#fff" stroke-width="1.5"/>`;
+}
+
+function icon(cs) {
+  const size = cs.length > 1 ? 22 : 16;
+  return L.divIcon({ className: "site-icon", iconSize: [size, size],
+    html: `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">${pieSVG(cs, size)}</svg>` });
+}
+
+function popup(s) {
+  const rows = CARRIERS.filter(c => s.carriers[c]).map(c => {
+    const d = s.carriers[c];
+    return `<div class="c"><span class="tag ${c}">${c}</span><div class="fq">${d.bands.map(b => `<span>${b}</span>`).join("") || "<span>rx only</span>"}</div>
+      <div class="lic">Lic ${d.licences.join(", ")}</div></div>`;
+  }).join("");
+  return `<div class="pop"><h3>${esc(s.name)}</h3>
+    <div class="meta">${s.lat.toFixed(5)}, ${s.lon.toFixed(5)} · ${s.km} km from Kalgoorlie · RRL site ${s.id}</div>${rows}</div>`;
+}
+
+const esc = t => t.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function visibleCarriers(s) {
+  return CARRIERS.filter(c => s.carriers[c] && state.carriers.has(c) &&
+    (!state.band || s.carriers[c].bands.includes(state.band)));
+}
+
+function render() {
+  siteLayer.clearLayers();
+  markers.clear();
+  const shown = [];
+  DATA.sites.forEach(s => {
+    const cs = visibleCarriers(s);
+    if (!cs.length) return;
+    const m = L.marker([s.lat, s.lon], { icon: icon(cs), title: s.name, keyboard: true,
+      zIndexOffset: cs.length * 100 }).bindPopup(popup(s), { maxWidth: 320 });
+    siteLayer.addLayer(m);
+    markers.set(s.id, m);
+    shown.push([s, cs]);
+  });
+
+  document.getElementById("listLabel").textContent =
+    `${shown.length} site${shown.length === 1 ? "" : "s"}, nearest first`;
+  const list = document.getElementById("list");
+  list.innerHTML = shown.length ? "" : `<div class="empty">No sites match. Turn a carrier back on or clear the band filter.</div>`;
+  shown.forEach(([s, cs]) => {
+    const b = document.createElement("button");
+    b.className = "row";
+    b.innerHTML = `<span class="nm">${esc(s.name)}</span><span class="km">${s.km.toFixed(1)} km</span>
+      <span class="who">${cs.map(c => `<span class="tag ${c}">${c}</span>`).join("")}</span>`;
+    b.onclick = () => { map.flyTo([s.lat, s.lon], Math.max(map.getZoom(), 14), { duration: .6 });
+      setTimeout(() => markers.get(s.id)?.openPopup(), 650);
+      if (matchMedia("(max-width: 720px)").matches) document.getElementById("map").scrollIntoView({ behavior: "smooth" }); };
+    list.appendChild(b);
+  });
+
+  document.querySelectorAll(".carrier").forEach(el => {
+    const c = el.dataset.c;
+    el.querySelector(".n").textContent = DATA.sites.filter(s => s.carriers[c] && (!state.band || s.carriers[c].bands.includes(state.band))).length;
+  });
+}
+
+function controls() {
+  const box = document.getElementById("carriers");
+  CARRIERS.forEach(c => {
+    const b = document.createElement("button");
+    b.className = "carrier"; b.dataset.c = c; b.setAttribute("aria-pressed", "true");
+    b.innerHTML = `<span class="dot" style="background:var(--${c.toLowerCase()})"></span><span>${LABELS[c]}</span><span class="n"></span>`;
+    b.onclick = () => {
+      state.carriers.has(c) ? state.carriers.delete(c) : state.carriers.add(c);
+      b.setAttribute("aria-pressed", state.carriers.has(c)); render();
+    };
+    box.appendChild(b);
+  });
+  const present = new Set(DATA.sites.flatMap(s => Object.values(s.carriers).flatMap(d => d.bands)));
+  const bands = document.getElementById("bands");
+  [["All", null], ...BAND_ORDER.filter(b => present.has(b)).map(b => [b, b])].forEach(([label, val]) => {
+    const b = document.createElement("button");
+    b.className = "band"; b.textContent = label; b.setAttribute("aria-pressed", String(state.band === val));
+    b.onclick = () => { state.band = val;
+      bands.querySelectorAll(".band").forEach(x => x.setAttribute("aria-pressed", String(x === b))); render(); };
+    bands.appendChild(b);
+  });
+}
+
+function baseStyle(f) {
+  const k = f.properties.k;
+  if (k === "water") return { color: css("--water-edge"), weight: .6, fillColor: css("--water"), fillOpacity: 1 };
+  if (k === "pit") return { color: css("--minor"), weight: .6, fillColor: css("--minor"), fillOpacity: .5 };
+  if (k === "major") return { color: css("--major"), weight: 2.4 };
+  if (k === "minor") return { color: css("--minor"), weight: 1.4 };
+  if (k === "street") return { color: css("--street-edge"), weight: 1 };
+  if (k === "rail") return { color: css("--rail"), weight: 1, dashArray: "4 3" };
+  if (k === "runway") return { color: css("--runway"), weight: 4 };
+  return {};
+}
+
+function drawBase() {
+  if (baseLayer) map.removeLayer(baseLayer);
+  const order = { water: 0, pit: 1, street: 2, runway: 3, minor: 4, rail: 5, major: 6 };
+  const feats = BASE.features.filter(f => f.properties.k !== "place")
+    .sort((a, b) => order[a.properties.k] - order[b.properties.k]);
+  baseLayer = L.geoJSON({ type: "FeatureCollection", features: feats }, { style: baseStyle, interactive: false }).addTo(map);
+  baseLayer.bringToBack();
+  if (ring) ring.setStyle({ color: css("--ring") });
+}
+
+function places() {
+  BASE.features.filter(f => f.properties.k === "place" && f.properties.name).forEach(f => {
+    const [lon, lat] = f.geometry.coordinates;
+    const town = f.properties.rank === "town";
+    L.tooltip({ permanent: true, direction: "center", className: `place ${town ? "town" : "minor"}`, interactive: false })
+      .setLatLng([lat, lon]).setContent(esc(f.properties.name)).addTo(map);
+  });
+  const z = () => document.getElementById("map").classList.toggle("lowzoom", map.getZoom() < 12);
+  map.on("zoomend", z); z();
+}
+
+function hexRGB(c) {
+  const m = c.match(/^#?([0-9a-f]{6})$/i); if (!m) return [128, 128, 128];
+  const n = parseInt(m[1], 16); return [n >> 16, (n >> 8) & 255, n & 255];
+}
+
+function loadImg(src) {
+  return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+}
+
+async function showCoverage(L_) {
+  covSel = L_;
+  if (covLayer) { map.removeLayer(covLayer); covLayer = null; }
+  const legend = document.getElementById("legend"), note = document.getElementById("covNote");
+  document.querySelectorAll("#cov .band").forEach(b => b.setAttribute("aria-pressed", String(b._layer === L_)));
+  if (!L_) { legend.hidden = true; note.hidden = true; return; }
+  const img = covImg[L_.file] || (covImg[L_.file] = await loadImg(L_.file));
+  if (covSel !== L_) return;
+  const cv = document.createElement("canvas"); cv.width = img.width; cv.height = img.height;
+  const ctx = cv.getContext("2d"); ctx.drawImage(img, 0, 0);
+  const d = ctx.getImageData(0, 0, cv.width, cv.height), px = d.data;
+  const [r, g, b] = hexRGB(css("--" + L_.carrier.toLowerCase()));
+  for (let i = 0; i < px.length; i += 4) {
+    const lvl = Math.round(px[i] / 85);
+    px[i] = r; px[i + 1] = g; px[i + 2] = b; px[i + 3] = Math.round(LEVEL_ALPHA[lvl] * 255);
+  }
+  ctx.putImageData(d, 0, 0);
+  covLayer = L.imageOverlay(cv.toDataURL(), COV.bounds, { className: "cov-img", interactive: false }).addTo(map);
+  if (baseLayer) baseLayer.bringToBack();
+  const th = COV.levels[L_.layer], pct = L_.area_pct;
+  const keys = ["strong", "good", "fringe"];
+  legend.innerHTML = [3, 2, 1].map((lvl, i) => `<div class="li">
+    <span class="sw" style="background:rgba(${r},${g},${b},${LEVEL_ALPHA[lvl]})"></span>
+    <span>${LEVEL_NAME[lvl]}<span class="db">≥ ${th[i]} dBm</span></span>
+    <span class="pct">${pct[keys[i]]}%</span></div>`).join("");
+  legend.hidden = false;
+  note.textContent = `${LABELS[L_.carrier]} ${L_.layer === "4g" ? "4G low band (700/850/900 MHz)" : "5G 3.5 GHz"}. Signal levels are estimated RSRP. Percentages are the share of the ${COV.radius_km} km circle at or above each level.`;
+  note.hidden = false;
+}
+
+function covControls() {
+  const box = document.getElementById("cov");
+  const mk = (label, layer, cls) => {
+    const b = document.createElement("button");
+    b.className = "band " + (cls || ""); b.textContent = label; b._layer = layer;
+    b.setAttribute("aria-pressed", String(layer === null));
+    b.onclick = () => showCoverage(layer); box.appendChild(b);
+  };
+  mk("Off", null, "off");
+  [["4g", "4G low band · 700/850/900"], ["5g", "5G · 3.5 GHz"]].forEach(([lay, title]) => {
+    const ls = COV.layers.filter(x => x.layer === lay);
+    if (!ls.length) return;
+    const h = document.createElement("div"); h.className = "gl"; h.textContent = title; box.appendChild(h);
+    CARRIERS.forEach(c => { const x = ls.find(l => l.carrier === c); if (x) mk(c, x); });
+  });
+}
+
+// Raster basemaps: only where the host allows external tiles (GitHub build sets window.TILES).
+const TILE_SETS = {
+  satellite: ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+    { maxZoom: 18, attribution: "Imagery © Esri, Maxar, Earthstar Geographics" }],
+  streets: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    { maxZoom: 18, attribution: "© OpenStreetMap contributors" }],
+};
+let tileLayer = null, baseMode = "drawn";
+function setBase(mode) {
+  baseMode = mode;
+  if (tileLayer) { map.removeLayer(tileLayer); tileLayer = null; }
+  if (TILE_SETS[mode]) { tileLayer = L.tileLayer(...TILE_SETS[mode]).addTo(map); tileLayer.bringToBack(); }
+  if (baseLayer) { mode === "drawn" ? baseLayer.addTo(map).bringToBack() : map.removeLayer(baseLayer); }
+  const el = document.getElementById("map");
+  el.classList.toggle("on-sat", mode === "satellite");
+  el.classList.toggle("on-streets", mode === "streets");
+  document.querySelectorAll("#baseBtns .band").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.m === mode)));
+}
+function baseControls() {
+  if (!window.TILES) return;
+  document.getElementById("baseSec").hidden = false;
+  const box = document.getElementById("baseBtns");
+  [["satellite", "Satellite"], ["streets", "Streets"], ["drawn", "Plain"]].forEach(([m, label]) => {
+    const b = document.createElement("button");
+    b.className = "band"; b.dataset.m = m; b.textContent = label; b.onclick = () => setBase(m); box.appendChild(b);
+  });
+  setBase("satellite");
+}
+
+function retheme() { drawBase(); if (baseMode !== "drawn") setBase(baseMode); render(); if (covSel) showCoverage(covSel); }
+
+Promise.all([fetch("sites.json").then(r => r.json()), fetch("basemap.json").then(r => r.json()),
+  fetch("coverage/index.json").then(r => r.json())]).then(([d, b, cov]) => {
+  DATA = d; BASE = b; COV = cov;
+  const [lat, lon] = d.centre;
+  document.getElementById("sub").textContent =
+    `Mobile carrier transmitter sites registered with the ACMA within ${d.radius_km} km of Kalgoorlie-Boulder.`;
+  document.getElementById("src").textContent =
+    `Licence data: ACMA RRL via MAPRAD.IO, retrieved ${d.fetched}. Basemap © OpenStreetMap contributors (ODbL).`;
+  map.attributionControl.addAttribution("ACMA RRL via MAPRAD.IO · © OpenStreetMap contributors");
+  ring = L.circle([lat, lon], { radius: d.radius_km * 1000, fill: false, weight: 1, dashArray: "6 6", color: css("--ring"), interactive: false }).addTo(map);
+  siteLayer = L.layerGroup().addTo(map);
+  drawBase(); places(); controls(); covControls(); baseControls(); render();
+  const pts = d.sites.map(s => [s.lat, s.lon]);
+  map.fitBounds(L.latLngBounds(pts).pad(0.06));
+}).catch(err => {
+  document.getElementById("list").innerHTML = `<div class="empty">The site data did not load (${esc(String(err))}). Reload the page to try again.</div>`;
+});
+
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => DATA && retheme());
+new MutationObserver(() => DATA && retheme()).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+</script>
+
+</body>
+</html>
