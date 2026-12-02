@@ -80,6 +80,11 @@ h1 { font-family: var(--cond); font-weight: 600; font-size: 22px; letter-spacing
 .legend .db { margin-left: 6px; }
 .note { font-size: 12px; color: var(--muted); line-height: 1.45; margin: 8px 0 0; }
 .cov-img { image-rendering: auto; }
+.single { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; margin-top: 10px;
+  padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; font-size: 12.5px; line-height: 1.35; }
+.single[hidden] { display: none; }
+.single b { font-weight: 600; }
+.single .band { white-space: nowrap; }
 .foot { margin-top: auto; color: var(--muted); font-size: 12px; line-height: 1.5; }
 .foot p { margin: 0 0 6px; }
 
@@ -109,6 +114,10 @@ button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .pop .fq { display: flex; flex-wrap: wrap; gap: 3px; }
 .pop .fq span { font-family: var(--mono); font-size: 11px; background: var(--chip); padding: 1px 5px; border-radius: 3px; }
 .pop .lic { grid-column: 2; font-family: var(--mono); font-size: 10.5px; color: var(--muted); }
+.pop .sc { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
+.pop .sc .label { margin-bottom: 6px; }
+.pop .sc .bands { gap: 4px; }
+.pop .sc .band { font-family: var(--sans); font-size: 12px; padding: 3px 7px; }
 .site-icon { filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / .35)); }
 
 @media (max-width: 720px) {
@@ -142,6 +151,7 @@ button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
     <section>
       <p class="label">Predicted coverage</p>
       <div class="cov" id="cov"></div>
+      <div class="single" id="single" hidden><span id="singleTxt"></span><button class="band" id="singleBack">All sites</button></div>
       <div class="legend" id="legend" hidden></div>
       <p class="note" id="covNote" hidden></p>
     </section>
@@ -158,7 +168,7 @@ button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 
     <footer class="foot">
       <p>Each marker is one ACMA Register of Radiocommunications Licences site carrying a Telstra, Optus or TPG (Vodafone) spectrum or PMTS licence. Backhaul links are left out. Bands come from registered transmit frequencies. The register lists licensed equipment, so it can differ from what a carrier has switched on.</p>
-      <p>Coverage is a terrain-only estimate: SPLAT! ITWOM over the Geoscience Australia 1-second (about 30 m) elevation model, a handset at 1.5 m outdoors, and each sector's registered EIRP, height and azimuth. A generic 65° panel pattern and 2° downtilt are assumed where the register doesn't give tilt (4° for 3.5 GHz). The 5G layers add the ITU-R P.2108 median loss for trees and buildings around the handset. The 4G layers use terrain only, so read them as outdoor, open-ground coverage; in town and indoors they will be optimistic. The fringe level is where a phone may get signal but struggle to send back. Sites more than 25 km out are not included, so the edge of the circle reads weaker than it is.</p>
+      <p>Coverage is a terrain-only estimate: SPLAT! ITWOM over the Geoscience Australia 1-second (about 30 m) elevation model, a handset at 1.5 m outdoors, and each sector's registered EIRP, height and azimuth. A generic 65° panel pattern and 2° downtilt are assumed where the register doesn't give tilt (4° for 3.5 GHz). The 5G layers add the ITU-R P.2108 median loss for trees and buildings around the handset. The 4G layers use terrain only, so read them as outdoor, open-ground coverage; in town and indoors they will be optimistic. The fringe level is where a phone may get signal but struggle to send back. Sites more than 25 km out are not included, so the edge of the circle reads weaker than it is. Click a site to see what it covers on its own; pick another carrier or layer for that site in its popup.</p>
       <p id="src"></p>
     </footer>
   </aside>
@@ -173,7 +183,7 @@ const BAND_ORDER = ["700", "850", "900", "1800", "2100", "2300", "2600", "3500 (
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 
 const state = { carriers: new Set(CARRIERS), band: null };
-let DATA, BASE, COV, map, baseLayer, siteLayer, ring, covLayer = null, covSel = null;
+let DATA, BASE, COV, map, baseLayer, siteLayer, ring, covLayer = null, covSel = null, covAll = null;
 const covImg = {};
 const LEVEL_ALPHA = [0, .2, .38, .58];
 const LEVEL_NAME = ["", "Fringe", "Good", "Strong"];
@@ -210,8 +220,30 @@ function popup(s) {
     return `<div class="c"><span class="tag ${c}">${c}</span><div class="fq">${d.bands.map(b => `<span>${b}</span>`).join("") || "<span>rx only</span>"}</div>
       <div class="lic">Lic ${d.licences.join(", ")}</div></div>`;
   }).join("");
+  const sl = siteLayers(s);
+  const sc = sl.length ? `<div class="sc"><p class="label">Coverage from this site alone</p><div class="bands">${
+    sl.map((x, i) => `<button class="band" data-site="${s.id}" data-i="${i}" aria-pressed="${covSel === x}">${x.carrier} ${x.layer.toUpperCase()}</button>`).join("")}</div></div>` : "";
   return `<div class="pop"><h3>${esc(s.name)}</h3>
-    <div class="meta">${s.lat.toFixed(5)}, ${s.lon.toFixed(5)} · ${s.km} km from Kalgoorlie · RRL site ${s.id}</div>${rows}</div>`;
+    <div class="meta">${s.lat.toFixed(5)}, ${s.lon.toFixed(5)} · ${s.km} km from Kalgoorlie · RRL site ${s.id}</div>${rows}${sc}</div>`;
+}
+
+// Per-site layers, 4G before 5G, in carrier order. Each carries a back-reference to its site.
+function siteLayers(s) {
+  const ls = (COV.sites || {})[s.id] || [];
+  ls.forEach(x => x.site = s);
+  return ls.slice().sort((a, b) => (a.layer > b.layer) - (a.layer < b.layer) || CARRIERS.indexOf(a.carrier) - CARRIERS.indexOf(b.carrier));
+}
+
+// Pick the most relevant single-site layer: same carrier/layer as the area view if the site has it,
+// else the first one for a carrier that's switched on.
+function siteCoverage(s) {
+  const ls = siteLayers(s);
+  if (!ls.length) return;
+  const ref = covSel || covAll;
+  const pick = (ref && ls.find(x => x.carrier === ref.carrier && x.layer === ref.layer))
+    || ls.find(x => state.carriers.has(x.carrier) && (!state.band || s.carriers[x.carrier].bands.includes(state.band)))
+    || ls[0];
+  showCoverage(pick);
 }
 
 const esc = t => t.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -229,7 +261,8 @@ function render() {
     const cs = visibleCarriers(s);
     if (!cs.length) return;
     const m = L.marker([s.lat, s.lon], { icon: icon(cs), title: s.name, keyboard: true,
-      zIndexOffset: cs.length * 100 }).bindPopup(popup(s), { maxWidth: 320 });
+      zIndexOffset: cs.length * 100 }).bindPopup(() => popup(s), { maxWidth: 320 });
+    m.on("click", () => siteCoverage(s));
     siteLayer.addLayer(m);
     markers.set(s.id, m);
     shown.push([s, cs]);
@@ -245,7 +278,7 @@ function render() {
     b.innerHTML = `<span class="nm">${esc(s.name)}</span><span class="km">${s.km.toFixed(1)} km</span>
       <span class="who">${cs.map(c => `<span class="tag ${c}">${c}</span>`).join("")}</span>`;
     b.onclick = () => { map.flyTo([s.lat, s.lon], Math.max(map.getZoom(), 14), { duration: .6 });
-      setTimeout(() => markers.get(s.id)?.openPopup(), 650);
+      siteCoverage(s); setTimeout(() => markers.get(s.id)?.openPopup(), 650);
       if (matchMedia("(max-width: 720px)").matches) document.getElementById("map").scrollIntoView({ behavior: "smooth" }); };
     list.appendChild(b);
   });
@@ -323,9 +356,16 @@ function loadImg(src) {
 
 async function showCoverage(L_) {
   covSel = L_;
+  if (!L_ || !L_.site) covAll = L_;
   if (covLayer) { map.removeLayer(covLayer); covLayer = null; }
   const legend = document.getElementById("legend"), note = document.getElementById("covNote");
   document.querySelectorAll("#cov .band").forEach(b => b.setAttribute("aria-pressed", String(b._layer === L_)));
+  document.querySelectorAll(".pop .sc .band").forEach(b =>
+    b.setAttribute("aria-pressed", String(!!L_ && L_.site?.id === b.dataset.site && siteLayers(L_.site)[b.dataset.i] === L_)));
+  const single = document.getElementById("single");
+  single.hidden = !L_?.site;
+  if (L_?.site) document.getElementById("singleTxt").innerHTML =
+    `Showing <b>${esc(L_.site.name)}</b> on its own: ${LABELS[L_.carrier]} ${L_.layer.toUpperCase()}.`;
   if (!L_) { legend.hidden = true; note.hidden = true; return; }
   const img = covImg[L_.file] || (covImg[L_.file] = await loadImg(L_.file));
   if (covSel !== L_) return;
@@ -338,7 +378,7 @@ async function showCoverage(L_) {
     px[i] = r; px[i + 1] = g; px[i + 2] = b; px[i + 3] = Math.round(LEVEL_ALPHA[lvl] * 255);
   }
   ctx.putImageData(d, 0, 0);
-  covLayer = L.imageOverlay(cv.toDataURL(), COV.bounds, { className: "cov-img", interactive: false }).addTo(map);
+  covLayer = L.imageOverlay(cv.toDataURL(), L_.bounds || COV.bounds, { className: "cov-img", interactive: false }).addTo(map);
   if (baseLayer) baseLayer.bringToBack();
   const th = COV.levels[L_.layer], pct = L_.area_pct;
   const keys = ["strong", "good", "fringe"];
@@ -347,7 +387,7 @@ async function showCoverage(L_) {
     <span>${LEVEL_NAME[lvl]}<span class="db">≥ ${th[i]} dBm</span></span>
     <span class="pct">${pct[keys[i]]}%</span></div>`).join("");
   legend.hidden = false;
-  note.textContent = `${LABELS[L_.carrier]} ${L_.layer === "4g" ? "4G low band (700/850/900 MHz)" : "5G 3.5 GHz"}. Signal levels are estimated RSRP. Percentages are the share of the ${COV.radius_km} km circle at or above each level.`;
+  note.textContent = `${L_.site ? "This site only, as if no other site were on air. " : ""}${LABELS[L_.carrier]} ${L_.layer === "4g" ? "4G low band (700/850/900 MHz)" : "5G 3.5 GHz"}. Signal levels are estimated RSRP. Percentages are the share of the ${COV.radius_km} km circle at or above each level.`;
   note.hidden = false;
 }
 
@@ -360,6 +400,14 @@ function covControls() {
     b.onclick = () => showCoverage(layer); box.appendChild(b);
   };
   mk("Off", null, "off");
+  document.getElementById("singleBack").onclick = () => { map.closePopup(); showCoverage(covAll); };
+  // Capture phase: Leaflet popups swallow clicks before they bubble.
+  document.addEventListener("click", e => {
+    const b = e.target.closest?.(".pop .sc .band");
+    if (!b) return;
+    const s = DATA.sites.find(x => x.id === b.dataset.site);
+    showCoverage(siteLayers(s)[b.dataset.i]);
+  }, true);
   [["4g", "4G low band · 700/850/900"], ["5g", "5G · 3.5 GHz"]].forEach(([lay, title]) => {
     const ls = COV.layers.filter(x => x.layer === lay);
     if (!ls.length) return;
